@@ -62,3 +62,28 @@
 .power-status.good-feedback { border-left:3px solid #49c99a; }
 .power-status.feedback { border-left:3px solid #d5ae56; color:#e0c98e; }
 @media(max-width:680px){.parallel-diagram{min-width:155px;grid-template-columns:6px minmax(125px,1fr) 6px}.parallel-path b{font-size:8px;padding:6px}.lab-three-col{grid-template-columns:1fr}}
+
+
+/* v0.4.1: expandable resistor networks and real component photography */
+.resistor-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;color:#91a8bd;font-size:10px}
+.resistor-controls button:disabled{opacity:.35;cursor:not-allowed}
+.resistor-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.series-diagram{display:flex;align-items:center;justify-content:center;min-width:max-content;width:100%;padding:8px 0}
+.series-diagram .wire-line{width:clamp(18px,5vw,56px)}
+.parallel-diagram{grid-template-columns:8px minmax(150px,1fr) 8px;max-width:620px;width:100%;gap:0;min-width:0}
+.parallel-rail{min-height:calc(var(--branch-count,2) * 48px);align-self:stretch}
+.parallel-paths{gap:8px}
+.parallel-path{min-height:40px}
+.component-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.component-photo{overflow:hidden;border:1px solid #294157;background:#0d1d2e;border-radius:10px;min-width:0;transition:transform .25s ease,border-color .25s ease}
+.component-photo:hover{transform:translateY(-4px);border-color:#58b9c7}
+.component-photo img{display:block;width:100%;height:145px;object-fit:contain;background:#f4f6f8;padding:7px}
+.component-photo-copy{padding:10px;display:grid;gap:5px}
+.component-photo-copy b{font-size:11px;color:#e0edf8}
+.component-photo-copy p{font-size:9px;line-height:1.5;color:#8fa8bc;margin:0}
+.component-photo-copy a{font-size:8px;line-height:1.4;color:#66cbd3;text-decoration:none}
+.component-photo-copy a:hover{text-decoration:underline}
+@media(max-width:900px){.component-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.resistor-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.component-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.component-photo img{height:120px}.parallel-diagram{grid-template-columns:6px minmax(120px,1fr) 6px}.parallel-rail{min-height:calc(var(--branch-count,2) * 43px)}}
+
+.component-photo-feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);gap:14px;align-items:center}.component-photo-feature img{width:100%;max-height:230px;object-fit:contain;background:#f4f6f8;border-radius:8px}.component-photo-feature p{font-size:10px;line-height:1.7;color:#91a8bd}.component-photo-feature a{color:#66cbd3}@media(max-width:680px){.component-photo-feature{grid-template-columns:1fr}}
