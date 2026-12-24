@@ -46,3 +46,19 @@
 .module-hero:after { content: ''; position: absolute; width: 190px; height: 190px; right: 3%; top: -75px; border: 1px solid #55c5d51c; border-radius: 50%; box-shadow: 0 0 0 22px #55c5d509, 0 0 0 46px #55c5d506; pointer-events: none; animation: orbitSpin 28s linear infinite; }
 .primary-btn:active, .secondary-action:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* v0.4.0: corrected circuit teaching visuals */
+.led-circuit .flow-to-led { animation: currentFlow 1.15s linear infinite; }
+.led-circuit .wire-static { animation: none !important; background: #61c5c9 !important; box-shadow: none; }
+.led-circuit .led-symbol { position: relative; z-index: 1; filter: drop-shadow(0 0 7px #f4c45b55); }
+.parallel-diagram { display:grid; grid-template-columns:8px minmax(130px,220px) 8px; align-items:stretch; gap:9px; min-width:190px; padding:7px 0; }
+.parallel-rail { width:4px; border-radius:4px; background:#61c5c9; box-shadow:0 0 8px #4ccbd455; }
+.parallel-paths { display:grid; gap:10px; }
+.parallel-path { display:flex; align-items:center; min-height:34px; }
+.parallel-wire { height:3px; flex:1; background:#61c5c9; }
+.parallel-path b { white-space:nowrap; padding:7px 9px; border:1px solid #aa8d5e; border-radius:6px; background:linear-gradient(#d9c49b,#aa8c61); color:#31291d; font-size:9px; }
+.ohm-equation .formula-result { background:#236178; color:#fff; box-shadow:0 0 0 2px #62d5df55,0 0 18px #45c5d755; transform:scale(1.08); }
+.power-status { margin-top:12px; padding:10px 12px; border-radius:7px; background:#102637; font-size:10px; }
+.power-status.good-feedback { border-left:3px solid #49c99a; }
+.power-status.feedback { border-left:3px solid #d5ae56; color:#e0c98e; }
+@media(max-width:680px){.parallel-diagram{min-width:155px;grid-template-columns:6px minmax(125px,1fr) 6px}.parallel-path b{font-size:8px;padding:6px}.lab-three-col{grid-template-columns:1fr}}
