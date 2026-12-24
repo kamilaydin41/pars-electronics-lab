@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Activity, ArrowRight, Atom, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Cpu, Expand, FlaskConical, GraduationCap, Home, Layers3, Lightbulb, Menu, Monitor, Palette, Search, ShieldCheck, Sparkles, Zap, GitBranch, Trophy, RotateCcw, Calculator, Play, Pause, CircuitBoard, Gauge } from 'lucide-react';
 import { modules } from './data/modules';
 
-const VERSION = 'v0.2.0';
+const VERSION = 'v0.2.1';
 const COLORS = [
   {name:'Siyah',hex:'#17191d',digit:0,mult:1}, {name:'Kahverengi',hex:'#8b4b28',digit:1,mult:10,tol:1},
   {name:'Kırmızı',hex:'#e04438',digit:2,mult:100,tol:2}, {name:'Turuncu',hex:'#f28c28',digit:3,mult:1000},
@@ -24,7 +24,7 @@ function ResistorLab(){
  const check=()=>{const d=target[0]*100+target[1]*10+target[2];const mult=[1,10,100,1000,10000,100000,1000000,10000000][target[3]];const val=d*mult;setFeedback(Math.abs(Number(answer)-val)<.01?'Doğru! Harika iş çıkardın.':`Tekrar dene. Doğru değere biraz daha yaklaş!`);};
  return <div className="lab-stack"><div className="lab-intro"><div className="lab-kicker">UYGULAMALI DENEY · MODÜL 02</div><h2>Direnç Renk Kodu Okuyucu</h2><p>Direnç üzerindeki renk bantlarını seç. Uygulama direnç değerini, tolerans aralığını ve nominal değeri hesaplasın.</p></div>
  <div className="lab-two-col"><Panel title="Direnç yapılandırması" extra={<div className="segmented"><button className={bands===4?'chosen':''} onClick={()=>setBands(4)}>4 Bant</button><button className={bands===5?'chosen':''} onClick={()=>setBands(5)}>5 Bant</button></div>}>
- <div className="resistor-stage"><div className="resistor-lead"/><div className="resistor-body"><div className="resistor-cap"/>{Array.from({length:bands},(_,i)=><button aria-label={`${i+1}. bant rengi`} title={`${i+1}. bant`} key={i} className="resistor-band" style={{background:COLORS[colors[i]]?.hex}} onClick={()=>setBand(i,(colors[i]+1)%12)}/>}<div className="resistor-cap"/></div><div className="resistor-lead"/></div>
+ <div className="resistor-stage"><div className="resistor-lead"/><div className="resistor-body"><div className="resistor-cap"/>{Array.from({length:bands},(_,i)=><button aria-label={`${i+1}. bant rengi`} title={`${i+1}. bant`} key={i} className="resistor-band" style={{background:COLORS[colors[i]]?.hex}} onClick={()=>setBand(i,(colors[i]+1)%12)}/>)}<div className="resistor-cap"/></div><div className="resistor-lead"/></div>
  <p className="helper-text">Bant rengini değiştirmek için direncin üzerindeki banda tıkla veya aşağıdaki listeden seç.</p>
  <div className="band-selectors">{Array.from({length:bands},(_,i)=><label key={i}><span>{i<digits?`Rakam ${i+1}`:i===digits?'Çarpan':'Tolerans'}</span><select value={colors[i]} onChange={e=>setBand(i,Number(e.target.value))}>{COLORS.map((c,j)=>({c,j})).filter(({c,j})=>i<digits?j<10:i===digits?c.mult!==undefined:c.tol!==undefined).map(({c,j})=><option key={c.name} value={j}>{c.name}</option>)}</select></label>)}</div>
  <div className="color-key">{COLORS.map((c,i)=><button key={c.name} title={c.name} onClick={()=>setBand(0,i)} style={{background:c.hex}} className={colors[0]===i?'selected':''}/>)}</div>
