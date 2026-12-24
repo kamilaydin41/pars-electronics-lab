@@ -1,10 +1,10 @@
 # PARS ELECTRONICS LAB
 
-Sürüm: **v0.2.1**
+Sürüm: **v0.3.0**
 
 React + Vite tabanlı, Türkçe ve etkileşimli temel elektronik öğrenme laboratuvarı. Ortaokul ve lise düzeyinde öğretmen anlatımı, akıllı tahta ve bireysel öğrenci kullanımı için tasarlanmıştır.
 
-## v0.2.1 içeriği
+## v0.3.0 içeriği
 
 - Direnç Dünyası: temel kavramlar ve direnç türleri.
 - Direnç Renk Kodları: 4/5 bant seçimi, renklerden değer hesaplama, tolerans aralığı, renk başvuru tablosu ve alıştırma.
@@ -12,8 +12,8 @@ React + Vite tabanlı, Türkçe ve etkileşimli temel elektronik öğrenme labor
 - LED Direnç Hesaplama: akım sınırlama direnci, standart değer ve güç hesabı.
 - Seri ve Paralel Devreler: eşdeğer direnç karşılaştırması.
 - Elektriksel Güç: akım, güç ve enerji hesapları.
-- Arduino ile Elektronik: ayarlanabilir Blink kodu ve sanal LED durumu.
 - Bilgi Yarışması: beş soruluk mini sınav ve anında geri bildirim.
+- Hareketli devre görselleri, animasyonlu bileşenler ve mikro etkileşimler.
 - Responsive arayüz ve akıllı tahta tam ekran modu.
 
 ## Kurulum

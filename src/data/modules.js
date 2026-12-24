@@ -1,4 +1,4 @@
-import { BookOpen, Palette, Activity, Lightbulb, GitBranch, Zap, Cpu, Trophy } from 'lucide-react';
+import { BookOpen, Palette, Activity, Lightbulb, GitBranch, Zap, Trophy } from 'lucide-react';
 
 export const modules = [
   { id: 'resistance', number: '01', title: 'Direnç Dünyası', subtitle: 'Elektroniğin temel yapı taşını tanı', description: 'Direncin görevini, çeşitlerini ve devrelerde neden kullanıldığını keşfet.', icon: BookOpen, color: 'blue', lessons: ['Direnç nedir?', 'Direnç çeşitleri', 'Ohm ve kiloohm', 'Tolerans kavramı'] },
@@ -7,6 +7,5 @@ export const modules = [
   { id: 'led', number: '04', title: 'LED Direnç Hesaplama', subtitle: 'LED için doğru direnci seç', description: 'Besleme gerilimi, LED gerilimi ve akıma göre akım sınırlama direncini hesapla.', icon: Lightbulb, color: 'amber', lessons: ['LED anot ve katot', 'İleri yön gerilimi', 'Akım sınırlama direnci', 'Standart direnç seçimi'] },
   { id: 'circuits', number: '05', title: 'Seri ve Paralel Devreler', subtitle: 'Devreleri karşılaştır ve çöz', description: 'Eşdeğer direnç, gerilim ve akım dağılımını örneklerle incele.', icon: GitBranch, color: 'green', lessons: ['Seri bağlantı', 'Paralel bağlantı', 'Eşdeğer direnç', 'Karışık devreler'] },
   { id: 'power', number: '06', title: 'Elektriksel Güç', subtitle: 'Watt ve güç hesabını öğren', description: 'Elektriksel gücü ve direnç üzerinde harcanan enerjiyi hesapla.', icon: Zap, color: 'orange', lessons: ['Güç nedir?', 'P = V × I', 'Direnç gücü', 'Güvenli güç seçimi'] },
-  { id: 'arduino', number: '07', title: 'Arduino ile Elektronik', subtitle: 'Temel bilgileri projeye dönüştür', description: 'LED ve direnç bilgisini Arduino devreleriyle ilişkilendir.', icon: Cpu, color: 'teal', lessons: ['Dijital çıkış', 'LED bağlantısı', 'GPIO akım sınırları', 'Blink uygulaması'] },
-  { id: 'quiz', number: '08', title: 'Bilgi Yarışması', subtitle: 'Öğrendiklerini test et', description: 'Kısa sınavlar, uygulama görevleri ve seviye hedefleriyle kendini dene.', icon: Trophy, color: 'pink', lessons: ['Konu testleri', 'Hızlı sorular', 'Uygulama görevleri', 'Başarı özeti'] },
+  { id: 'quiz', number: '07', title: 'Bilgi Yarışması', subtitle: 'Öğrendiklerini test et', description: 'Kısa sınavlar, uygulama görevleri ve seviye hedefleriyle kendini dene.', icon: Trophy, color: 'pink', lessons: ['Konu testleri', 'Hızlı sorular', 'Uygulama görevleri', 'Başarı özeti'] },
 ];
