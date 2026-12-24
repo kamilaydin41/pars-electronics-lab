@@ -87,3 +87,8 @@
 @media(max-width:680px){.resistor-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.component-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.component-photo img{height:120px}.parallel-diagram{grid-template-columns:6px minmax(120px,1fr) 6px}.parallel-rail{min-height:calc(var(--branch-count,2) * 43px)}}
 
 .component-photo-feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);gap:14px;align-items:center}.component-photo-feature img{width:100%;max-height:230px;object-fit:contain;background:#f4f6f8;border-radius:8px}.component-photo-feature p{font-size:10px;line-height:1.7;color:#91a8bd}.component-photo-feature a{color:#66cbd3}@media(max-width:680px){.component-photo-feature{grid-template-columns:1fr}}
+
+/* v0.4.4: select a resistor band first, then apply a palette color */
+.resistor-band.active-band{outline:2px solid #7be0df;outline-offset:3px;filter:brightness(1.2)}
+.color-key button:disabled{opacity:.22;cursor:not-allowed;filter:grayscale(1)}
+.color-key button:not(:disabled){cursor:pointer}

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Activity, ArrowRight, Atom, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Cpu, FlaskConical, GraduationCap, Home, Layers3, Lightbulb, Menu, Palette, Search, ShieldCheck, Sparkles, Zap, GitBranch, Trophy, RotateCcw, Calculator, Play, Pause, CircuitBoard, Gauge } from 'lucide-react';
 import { modules } from './data/modules';
 
-const VERSION = 'v0.4.3';
+const VERSION = 'v0.4.4';
 const COLORS = [
   {name:'Siyah',hex:'#17191d',digit:0,mult:1}, {name:'Kahverengi',hex:'#8b4b28',digit:1,mult:10,tol:1},
   {name:'Kırmızı',hex:'#e04438',digit:2,mult:100,tol:2}, {name:'Turuncu',hex:'#f28c28',digit:3,mult:1000},
@@ -56,6 +56,7 @@ function makeResistorQuestion(bandCount){
 function ResistorLab(){
  const [bands,setBands]=useState(4);
  const [colors,setColors]=useState([1,0,2,10,10]);
+ const [selectedBand,setSelectedBand]=useState(0);
  const [target,setTarget]=useState(()=>makeResistorQuestion(4));
  const [answer,setAnswer]=useState('');
  const [feedback,setFeedback]=useState('');
@@ -65,13 +66,10 @@ function ResistorLab(){
  const tolerance=COLORS[colors[digits+1]]?.tol ?? 5;
  const value=base*multiplier;
  const setBand=(i,v)=>setColors(old=>old.map((x,j)=>j===i?v:x));
- const cycleBand=(i)=>{
-   const allowed=i<digits?Array.from({length:10},(_,n)=>n):i===digits?Array.from({length:12},(_,n)=>n):[10,11];
-   const current=allowed.indexOf(colors[i]);
-   setBand(i,allowed[(current+1)%allowed.length]);
- };
+ const allowedPaletteColor=(colorIndex)=>selectedBand<digits?colorIndex<10:selectedBand===digits?COLORS[colorIndex]?.mult!==undefined:colorIndex===10||colorIndex===11;
  const changeBandCount=(count)=>{
    setBands(count);
+   setSelectedBand(0);
    setColors(count===4?[1,0,2,10,10]:[1,0,0,2,10]);
    setTarget(makeResistorQuestion(count));
    setAnswer('');setFeedback('');
@@ -88,13 +86,13 @@ function ResistorLab(){
    const entered=Number(answer);
    setFeedback(Number.isFinite(entered)&&Math.abs(entered-expected)<Math.max(0.001,expected*0.000001)?'Doğru! Harika iş çıkardın.':`Tekrar dene. ${bands} bantlı dirençte rakam ve çarpan bantlarını birlikte değerlendir.`);
  };
- const initialColors=()=>{setColors(bands===4?[1,0,2,10,10]:[1,0,0,2,10]);setAnswer('');setFeedback('');};
+ const initialColors=()=>{setColors(bands===4?[1,0,2,10,10]:[1,0,0,2,10]);setSelectedBand(0);setAnswer('');setFeedback('');};
  return <div className="lab-stack"><div className="lab-intro"><div className="lab-kicker">UYGULAMALI DENEY · MODÜL 02</div><h2>Direnç Renk Kodu Okuyucu</h2><p>Direnç üzerindeki renk bantlarını seç. Uygulama direnç değerini, tolerans aralığını ve nominal değeri hesaplasın.</p></div>
  <div className="lab-two-col"><Panel title="Direnç yapılandırması" extra={<div className="segmented"><button className={bands===4?'chosen':''} onClick={()=>changeBandCount(4)}>4 Bant</button><button className={bands===5?'chosen':''} onClick={()=>changeBandCount(5)}>5 Bant</button></div>}>
- <div className="resistor-stage"><div className="resistor-lead"/><div className="resistor-body"><div className="resistor-cap"/>{Array.from({length:bands},(_,i)=><button aria-label={`${i+1}. bant rengi`} title={`${i+1}. bant`} key={i} className="resistor-band" style={{background:COLORS[colors[i]]?.hex}} onClick={()=>cycleBand(i)}/>)}<div className="resistor-cap"/></div><div className="resistor-lead"/></div>
- <p className="helper-text">Bant rengini değiştirmek için direncin üzerindeki banda tıkla veya aşağıdaki listeden seç.</p>
+ <div className="resistor-stage"><div className="resistor-lead"/><div className="resistor-body"><div className="resistor-cap"/>{Array.from({length:bands},(_,i)=><button aria-label={`${i+1}. bant rengi`} title={`${i+1}. bant`} key={i} className={`resistor-band ${selectedBand===i?'active-band':''}`} style={{background:COLORS[colors[i]]?.hex}} onClick={()=>setSelectedBand(i)}/>)}<div className="resistor-cap"/></div><div className="resistor-lead"/></div>
+ <p className="helper-text">Önce direnç üzerindeki değiştirmek istediğin bandı seç. Ardından aşağıdaki renk paletinden yeni rengi belirle.</p>
  <div className="band-selectors">{Array.from({length:bands},(_,i)=><label key={i}><span>{i<digits?`Rakam ${i+1}`:i===digits?'Çarpan':'Tolerans'}</span><select value={colors[i]} onChange={e=>setBand(i,Number(e.target.value))}>{COLORS.map((c,j)=>({c,j})).filter(({c,j})=>i<digits?j<10:i===digits?c.mult!==undefined:j===10||j===11).map(({c,j})=><option key={c.name} value={j}>{c.name}{i===bands-1?` · ±%${c.tol}`:''}</option>)}</select></label>)}</div>
- <div className="color-key">{COLORS.slice(0,10).map((c,i)=><button key={c.name} title={c.name} onClick={()=>setBand(0,i)} style={{background:c.hex}} className={colors[0]===i?'selected':''}/>)}</div>
+ <div className="color-key">{COLORS.map((c,i)=><button key={c.name} type="button" title={c.name} aria-label={`${c.name} rengini seç`} disabled={!allowedPaletteColor(i)} onClick={()=>setBand(selectedBand,i)} style={{background:c.hex}} className={colors[selectedBand]===i?'selected':''}/>)}</div>
  </Panel><Panel title="Hesaplama sonucu"><div className="result-primary"><span>NOMİNAL DİRENÇ DEĞERİ</span><strong>{fmt(value)}</strong><small>± %{tolerance} tolerans</small></div><div className="result-grid"><Result label="Minimum değer" value={fmt(value*(1-tolerance/100))}/><Result label="Maksimum değer" value={fmt(value*(1+tolerance/100))}/></div><div className="formula-box"><b>Hesaplama mantığı</b><p>{bands===4?'İlk iki bant rakamı, üçüncü bant çarpanı, dördüncü bant toleransı belirtir.':'İlk üç bant rakamı, dördüncü bant çarpanı, beşinci bant toleransı belirtir.'}</p><code>{base} × {multiplier} = {fmt(value)}</code></div><button className="secondary-action" onClick={initialColors}><RotateCcw size={15}/> Varsayılana dön</button></Panel></div>
  <Panel title="Renk kodu hızlı başvuru"><div className="color-reference">{COLORS.slice(0,10).map(c=><div key={c.name}><i style={{background:c.hex}}/><span>{c.name}</span><b>{c.digit}</b></div>)}</div><div className="tolerance-reference"><b>Bu laboratuvarda kullanılan tolerans renkleri:</b> Altın ±%5 · Gümüş ±%10. Altın ve gümüş çarpan bantlarında da sırasıyla ×0,1 ve ×0,01 değerlerini ifade eder.</div></Panel>
  <Panel title="Kendini dene" extra={<button className="secondary-action compact" onClick={newQuestion}><RotateCcw size={14}/> Yeni soru</button>}><div className="practice-row"><div><div className="lab-kicker">{bands} BANTLI DİRENÇ · SORU</div><h3>Renk kodu verilen direncin nominal değeri kaç ohm?</h3><p className="helper-text">Sorular; 100 Ω, 150 Ω, 220 Ω, 330 Ω, 470 Ω, 680 Ω, 1 kΩ, 2,2 kΩ, 3,3 kΩ, 4,7 kΩ, 10 kΩ ve daha yüksek yaygın direnç değerlerinden seçilir.</p><div className="mini-resistor">{target.map((n,i)=><i key={i} style={{background:COLORS[n].hex}}/>)}</div><p className="helper-text">Son bant toleransı gösterir: {COLORS[target[bands===4?3:4]].name} (±%{COLORS[target[bands===4?3:4]].tol}).</p></div><div className="practice-answer"><input value={answer} onChange={e=>setAnswer(e.target.value)} type="number" min="0" placeholder="Direnç değeri (Ω)"/><button className="primary-btn" onClick={check}>Cevabı kontrol et</button><p className={feedback.startsWith('Doğru')?'good-feedback':'feedback'}>{feedback}</p></div></div></Panel>

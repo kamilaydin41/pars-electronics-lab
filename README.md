@@ -1,10 +1,10 @@
 # PARS ELECTRONICS LAB
 
-Sürüm: **v0.4.3**
+Sürüm: **v0.4.4**
 
 React + Vite tabanlı, Türkçe ve etkileşimli temel elektronik öğrenme laboratuvarı. Ortaokul ve lise düzeyinde bireysel öğrenci ve öğretmen kullanımı için tasarlanmıştır.
 
-## v0.4.3 içeriği
+## v0.4.4 içeriği
 
 - Direnç Dünyası: temel kavramlar ve direnç türleri.
 - Direnç Renk Kodları: 4/5 bant seçimi, renklerden değer hesaplama, tolerans aralığı, renk başvuru tablosu ve alıştırma.
@@ -34,7 +34,7 @@ npm run preview
 
 Hesaplamalar tarayıcıda yapılır. Elektriksel hesaplayıcılar eğitim ve ön tasarım amaçlıdır; gerçek devrelerde bileşen veri sayfaları, güç sınırları, toleranslar ve güvenlik payları kontrol edilmelidir.
 
-## v0.4.3 updates
+## v0.4.4 updates
 - LED series diagram no longer renders the stray wire/ground segment after the LED.
 - Series and parallel network lab supports 2–6 resistors with live equivalent-resistance calculations.
 - Added real component photographs with source and license credits in the component gallery.
