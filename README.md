@@ -1,9 +1,9 @@
 # PARS ELECTRONICS LAB
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Purpose:** Ortaokul ve lise düzeyinde temel elektronik ve robotik kodlama öğrenme platformu.
 
-## v0.1.0 kapsamı
+## v0.1.1 kapsamı
 - Modern, responsive ana ekran
 - 8 eğitim modülü için navigasyon ve modül tanıtım ekranları
 - Modül arama
