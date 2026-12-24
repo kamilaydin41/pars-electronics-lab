@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Activity, ArrowRight, Atom, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Cpu, FlaskConical, GraduationCap, Home, Layers3, Lightbulb, Menu, Palette, Search, ShieldCheck, Sparkles, Zap, GitBranch, Trophy, RotateCcw, Calculator, Play, Pause, CircuitBoard, Gauge } from 'lucide-react';
 import { modules } from './data/modules';
 
-const VERSION = 'v0.4.4';
+const VERSION = 'v0.4.5';
 const COLORS = [
   {name:'Siyah',hex:'#17191d',digit:0,mult:1}, {name:'Kahverengi',hex:'#8b4b28',digit:1,mult:10,tol:1},
   {name:'Kırmızı',hex:'#e04438',digit:2,mult:100,tol:2}, {name:'Turuncu',hex:'#f28c28',digit:3,mult:1000},
@@ -33,7 +33,7 @@ const QUESTIONS = [
  ['Elektriksel gücün birimi hangisidir?', ['Watt','Amper','Ohm'], 0, 'Elektriksel güç watt (W) ile ifade edilir.'],
  ['Güç için doğru temel bağıntı hangisidir?', ['P = V × I','P = V + I','P = R / V'], 0, 'Güç, gerilim ile akımın çarpımıdır.'],
  ['12 V gerilim ve 0,5 A akımda güç kaç watt olur?', ['6 W','12 W','24 W'], 0, 'P = V × I = 12 × 0,5 = 6 W.'],
- ['1 kΩ direnç kaç ohma eşittir?', ['10 Ω','100 Ω','1.000 Ω'], 2, '1 kiloohm, 1.000 ohma eşittir.'],
+ ['5 V kaynak ve 2 V kırmızı LED ile 10 mA akım için hangi standart direnç uygundur?', ['220 Ω','330 Ω','470 Ω'], 1, 'R = (Vbesleme − VLED) / I = (5 − 2) / 0,01 = 300 Ω. Standart seride buna yakın güvenli seçim 330 Ω değeridir.'],
  ['Bir direncin güç değeri aşılırsa ne olabilir?', ['Direnç soğur','Aşırı ısınır ve zarar görebilir','Direnci sıfırlanır'], 1, 'Güç sınırının aşılması aşırı ısınmaya ve bileşen hasarına yol açabilir.']
 ];
 
